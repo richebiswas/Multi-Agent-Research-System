@@ -18,7 +18,7 @@ st.set_page_config(
 
 # Load .env locally and sync Streamlit Cloud secrets into os.environ before importing agents
 load_dotenv()
-for _key in ("GOOGLE_API_KEY", "TAVILY_API_KEY"):
+for _key in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "TAVILY_API_KEY"):
     if not os.getenv(_key):
         try:
             if _key in st.secrets:
@@ -26,7 +26,15 @@ for _key in ("GOOGLE_API_KEY", "TAVILY_API_KEY"):
         except Exception:
             pass
 
-_missing_keys = [k for k in ("GOOGLE_API_KEY", "TAVILY_API_KEY") if not os.getenv(k)]
+if not os.getenv("GOOGLE_API_KEY") and os.getenv("GEMINI_API_KEY"):
+    os.environ["GOOGLE_API_KEY"] = os.getenv("GEMINI_API_KEY")
+
+_missing_keys = []
+if not (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
+    _missing_keys.append("GEMINI_API_KEY")
+if not os.getenv("TAVILY_API_KEY"):
+    _missing_keys.append("TAVILY_API_KEY")
+
 if _missing_keys:
     st.error(
         f"Missing API key(s): {', '.join(_missing_keys)}. "

@@ -8,6 +8,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+if not os.getenv("GOOGLE_API_KEY") and os.getenv("GEMINI_API_KEY"):
+    os.environ["GOOGLE_API_KEY"] = os.getenv("GEMINI_API_KEY")
+
 llm=ChatGoogleGenerativeAI(
     model="gemini-3.5-flash-lite",
     temperature=0,# 0 for deterministic output 1 for more creative output
