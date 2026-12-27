@@ -1,5 +1,8 @@
 # 🧠 ResearchMind — Multi-Agent Deep Research Assistant
 
+> 🚀 **Live Deployed App:** https://richebiswas-multi-agent-research-system-app-u0ny4q.streamlit.app/  
+> 🎥 **Video Demo:** https://www.youtube.com/watch?v=-4PAGyB6LAA
+
 An autonomous **4-stage multi-agent research pipeline** built with **LangChain**, **Google Gemini (`gemini-3.5-flash-lite`)**, **Tavily Search**, and a **NotebookLM / ChatGPT Deep Research-inspired Streamlit UI**.
 
 Given any topic, four specialized AI agents and chains collaborate sequentially—discovering live web sources, scraping primary content, synthesizing a structured report, and critiquing its own output—while preserving verified source URLs and persisting research sessions locally.
