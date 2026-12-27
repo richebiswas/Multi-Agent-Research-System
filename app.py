@@ -6,7 +6,7 @@ import time
 from datetime import datetime
 from urllib.parse import urlsplit
 import streamlit as st
-from agents import build_reader_agent, build_search_agent, critic_chain, writer_chain
+from dotenv import load_dotenv
 
 # ── Page config ──────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -15,6 +15,27 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+# Load .env locally and sync Streamlit Cloud secrets into os.environ before importing agents
+load_dotenv()
+for _key in ("GOOGLE_API_KEY", "TAVILY_API_KEY"):
+    if not os.getenv(_key):
+        try:
+            if _key in st.secrets:
+                os.environ[_key] = str(st.secrets[_key])
+        except Exception:
+            pass
+
+_missing_keys = [k for k in ("GOOGLE_API_KEY", "TAVILY_API_KEY") if not os.getenv(k)]
+if _missing_keys:
+    st.error(
+        f"Missing API key(s): {', '.join(_missing_keys)}. "
+        "On Streamlit Cloud, add them in **Manage app → Settings → Secrets** "
+        "(or in your local `.env` file)."
+    )
+    st.stop()
+
+from agents import build_reader_agent, build_search_agent, critic_chain, writer_chain
 
 HISTORY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".research_history.json")
 
